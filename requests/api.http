@@ -1,0 +1,49 @@
+# Nishant Karki
+# Sample requests for VS Code REST Client extension or another compatible HTTP client.
+@baseUrl = http://localhost:5000
+@taskId = REPLACE_WITH_TASK_ID
+
+### Health check: confirms that the API is online.
+GET {{baseUrl}}/health
+
+### CREATE: adds a new task.
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Prepare project presentation",
+  "description": "Finish slides and review the API demonstration.",
+  "isCompleted": false,
+  "dueDate": "2026-12-20T10:00:00.000Z"
+}
+
+### READ ALL: retrieves every saved task.
+GET {{baseUrl}}/api/tasks
+
+### FILTER: retrieves tasks that are completed.
+GET {{baseUrl}}/api/tasks?completed=true
+
+### READ ONE: replace the placeholder with a real MongoDB task ID.
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### PUT: replaces all task fields with the submitted values.
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Prepare final project presentation",
+  "description": "Slides reviewed and ready.",
+  "isCompleted": true,
+  "dueDate": "2026-12-21T10:00:00.000Z"
+}
+
+### PATCH: changes only the completion status.
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": false
+}
+
+### DELETE: removes the selected task.
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
